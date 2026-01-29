@@ -1,0 +1,24 @@
+# Sensitive files
+*.pem
+*.key
+*.env
+.env.*
+secrets.yaml
+credentials.json
+
+# Local cache
+cache/
+*.cache
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Session data
+session-context.md

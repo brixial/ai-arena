@@ -1,0 +1,57 @@
+{
+  "permissions": {
+    "defaultMode": "default"
+  },
+  "enabledPlugins": {
+    "claude-hud@claude-hud": true,
+    "explanatory-output-style@claude-plugins-official": true,
+    "code-simplifier@claude-plugins-official": true,
+    "terraform-skill@antonbabenko": true
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Task|Glob|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ~/.claude/hooks/scripts/gemini-architecture-bridge.py"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/scripts/pre-deploy-safety.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/scripts/secret-scanner.sh"
+          },
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/scripts/yaml-validator.sh"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/scripts/session-memory.sh SessionStart"
+          }
+        ]
+      }
+    ]
+  }
+}
